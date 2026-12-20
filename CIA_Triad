@@ -1,0 +1,6 @@
+Confidentiality: Ensures only authorized users can view or access specific data and resources. Typical controls include authentication, authorization, multi-factor authentication, and encryption to block unauthorized users. 
+Crume notes that older literature equates confidentiality with privacy, whereas modern privacy also covers concepts like notice, consent, and the right to be forgotten.
+Integrity: Ensures data is trustworthy and "true to itself"—preventing unauthorized alteration or deletion, such as changing an order of 100 widgets to 100,000 or wiping log files after a breach.
+Integrity controls focus on detecting tampering and alerting defenders.
+Availability: Ensures authorized users can access systems and resources when needed. A common threat is a denial-of-service attack, where malicious traffic overwhelms a server and blocks legitimate access.
+Opens in a new window].
