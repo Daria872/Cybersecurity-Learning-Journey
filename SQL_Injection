@@ -1,0 +1,8 @@
+What Is SQL Injection? (Hacksplaining)
+
+Summary:
+- SQL injection is a common, dangerous web vulnerability caused by pasting untrusted user input directly into a SQL query string .
+- Demo: A normal password guess fails , so adding a quote triggers a crash and a SQL syntax error in the logs .
+- Root cause: The trailing quote terminates the SQL string early because input isn't separated from query structure.
+- Bypass: A crafted password with double dashes comments out the rest of the statement, logging in without the real password .
+- Defense: Check your codebase for SQL injection first; use parameterized statements).
