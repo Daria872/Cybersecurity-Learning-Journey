@@ -15,7 +15,7 @@ Further, when the user logs in the "hash value converted pwd in database is comp
 
 Encryption (Confidentiality with a key) 
 -> Two-way transformation designed so only holders of the right key can decrypt the data; others see gibberish 
--> Eg: You have a folder in your computer. Anyone who accessed your device can read it. To prevent it we use a lock(encryption)
+-> Eg: You have a folder in your computer. Anyone who accessed your device can read it. To prevent it we use a lock(encryption). If someone random opens and reads, it's all in giberish but the content can only be decrypted by someone who has access to the key.
 -> Illustrates the concept with the Caesar (shift) cipher (e.g., shifting "hello" by 3 to "KHOOR"), noting it is easily broken today compared to modern math-based algorithms 
 -> Examples & uses: End-to-end encrypted messaging like WhatsApp, protecting messages in transit and from servers 
 
