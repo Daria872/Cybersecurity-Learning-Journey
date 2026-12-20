@@ -1,0 +1,42 @@
+Encoding (Representation, not security) 
+-> Transforms data into a format suitable for storage or transmission using an allowed character set. 
+-> Reversible by anyone who knows the format 
+-> Examples & uses: URL percent-encoding (spaces/question marks), binary, hexadecimal (compact CSS/RGB colors), and Base64 (embedding lightweight images in HTML/CSS to avoid an extra network request) 
+In URL, Often we have white spaces replaced by %20 and ? as 3f. This is so since the special characters can't be represented but it has to be conveyed and stored. So for that purpose we use "ENCODINGS"
+-> Basically, it involves conversion into a specific representation or appropriate and accepted format.
+
+Hashing(Integrity & one-way verification) [
+-> Uses a hashing algorithm to turn input into a digest that cannot be reversed back to the original data 
+-> Eg: when we enter a password, it is not stored in the same format in database. This is particularly done for security purposes when the database is accessed information is leaked.
+So, the entered pwd is converted using a "hash algorithm" that involves complex math. 
+Further, when the user logs in the "hash value converted pwd in database is compared with the has value converted pwd entered by you", if both are equal then login is succesfull otherwise not.
+-> Defined by three traits: one-way(it is not irreversible; the hash valued pwd cannot be constructed to frame the original pwd), deterministic (same input always yields the same hash; easy for comparison), and fixed length regardless of input size 
+-> Examples & uses: Storing passwords (comparing a newly hashed login attempt against the stored hash) and checking file integrity after downloads (when the hash values differ, there is an indication that the file is corrupted)
+
+Encryption (Confidentiality with a key) 
+-> Two-way transformation designed so only holders of the right key can decrypt the data; others see gibberish 
+-> Eg: You have a folder in your computer. Anyone who accessed your device can read it. To prevent it we use a lock(encryption)
+-> Illustrates the concept with the Caesar (shift) cipher (e.g., shifting "hello" by 3 to "KHOOR"), noting it is easily broken today compared to modern math-based algorithms 
+-> Examples & uses: End-to-end encrypted messaging like WhatsApp, protecting messages in transit and from servers 
+
+Quick Comparison
+
+Encoding vs. Hashing vs. Encryption
+
+- Encoding
+  - Primary Goal: Compatibility & transport (data representation)
+  - Reversible?: Yes (by anyone)
+  - Key / Secret Needed?: No
+  - Common Uses: URL percent-encoding, Base64, binary, hexadecimal
+
+- Hashing
+  - Primary Goal: Integrity & one-way verification
+  - Reversible?: No (one-way, deterministic, fixed length)
+  - Key / Secret Needed?: No (standard hashing)
+  - Common Uses: Storing passwords, verifying downloaded files
+
+- Encryption
+  - Primary Goal: Confidentiality
+  - Reversible?: Yes (only with the right key)
+  - Key / Secret Needed?: Yes
+  - Common Uses: Secure messaging (e.g., WhatsApp), protecting sensitive files
