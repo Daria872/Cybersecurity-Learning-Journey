@@ -1,0 +1,12 @@
+-> Authentication: Verifies who you are (like a club bouncer checking a membership card/credentials against stored users before entry).
+-> Authorization: Decides what you can do/access after login (like a hand stamp or role tier for dance floor, VIP, or kitchen).
+-> Security goal: Both protect personal data and sensitive resources.
+-> Mentioned auth methods: Username/password, token-based auth, SSO, MFA (planned for a future video).
+
+So, authentication involves, logging in with credentials whether you are allowed to enter or happen to be the same that you claim.
+But authorisation involves, what preveledge they have. Eg: VIP customers(no waiting) etc.
+
+Quick comparison:
+- Question: AuthN = Are you who you claim? | AuthZ = Are you allowed this?
+- Analogy: AuthN = Membership check at door | AuthZ = Hand stamp / access tier
+- Order: AuthN first, AuthZ second
