@@ -40,3 +40,40 @@ Encoding vs. Hashing vs. Encryption
   - Reversible?: Yes (only with the right key)
   - Key / Secret Needed?: Yes
   - Common Uses: Secure messaging (e.g., WhatsApp), protecting sensitive files
+
+Difference between Symmetric and Asymmetric Encryption:
+-> What encryption does: Converts readable data into unreadable ciphertext(gibberish) using a key so only someone with the right key can recover it 
+-> Symmetric encryption (one shared key): Uses the same key to encrypt and decrypt data 
+--- Illustrated by locking a box and sending the key to your friend—fast, but vulnerable because transmitting the key over a network risks interception.
+-> Asymmetric encryption (public/private key pair): The receiver generates two linked keys—a public key (safe to share, used to lock/encrypt) and a private key (kept secret, used to unlock/decrypt).
+--- It avoids the key-sharing vulnerability, though it is slower. 
+**Asymmetric encryption** uses **two different keys**—one to **lock** a message (public key) and another to **unlock** it (private key)—so you never have to send a secret key over the internet.
+
+### The Story: Meera’s Magic Lockbox
+
+1. **The old problem:** Meera wants a secret note from her friend Karthik. With one regular key, she has to mail that key to Karthik—and a thief could copy it on the way.
+2. **Two special keys:** Meera makes a **public lock** (everyone can see and use it to close a box) and a **private key** (only Meera has it to open the box).
+3. **Share the lock, keep the key:** Meera hands out copies of her public lock to anyone. Even if a thief grabs a lock, they still can’t open anything closed with it.
+4. **Send the note:** Karthik puts his note in a box and clicks Meera’s public lock shut.
+5. **Open at home:** The box reaches Meera, and she opens it with her hidden private key.
+
+### Why It Matters on the Web
+
+* **Public key** = lock you can share (like the SSL certificate in [Symmetric vs Asymmetric Encryption in a nutshell. 🔒](https://www.youtube.com/watch?v=sazlAqVbaW8)).
+* **Private key** = secret opener that stays hidden.
+* **Real websites:** Use this slow, safe pair just to pass a fast **session key**, then use fast symmetric encryption for the rest of the chat or page.
+
+Symmetric encryption (with pizza flavour): EXAMPLE
+Imagine Meera and Karthik share one secret pizza flavour (say, peri-peri) to lock and unlock their pizza orders:
+Lock (Karthik): Karthik puts his order in a box and seals it with the peri-peri flavour lock.
+Unlock (Meera): Meera gets the box and opens it with that same peri-peri flavour key.
+The problem: Both have to share peri-peri first. If someone else steals that flavour key, they can open every box.
+
+Symmetric (one shared flavour): Meera and Karthik both agree on Peri-Peri. Karthik seals the box with Peri-Peri, and Meera opens it with Peri-Peri. Fast, easy—but if a snooper hears Peri-Peri, they can open every box.
+Asymmetric (two flavours, one-way): Meera hands out Margherita (the public seal) to everyone, and hides Truffle (her private opener) in the back room. Karthik seals his box with Margherita—neither he nor any snooper can pop it open—and only Meera can unseal it with Truffle.
+Why HTTPS uses both (your 04:42 screen): Meera’s shop uses Truffle/Margherita once just to safely hand Karthik a fresh Peri-Peri code, then they use Peri-Peri for the rest of the night.
+
+Eg:
+Certificate & Public Key Delivery (Asymmetric setup): When the client connects to google.com, the server presents an X.509 SSL/TLS certificate (chained to a trusted Certificate Authority) containing Google’s public key, while keeping its private key inside the server/HSM boundary.
+Session Key Generation (Client side): Instead of encrypting the entire HTTP payload with RSA/asymmetric math (which is orders of magnitude slower and constrained by block/key-size limits), the browser generates a fresh, random symmetric session key (in real TLS 1.2/1.3, ephemeral key exchange like ECDHE derives this shared secret).
+Key Encapsulation / Transport (Asymmetric step): In the video’s simplified model, the browser encrypts the session key using Google’s public key and transmits the ciphertext. Only Google’s private key can decrypt it to recover the session key.
