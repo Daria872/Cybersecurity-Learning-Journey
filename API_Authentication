@@ -1,0 +1,27 @@
+Why API Authentication Matters?
+-> API is connecting factor that allows different clients to connect to websites. 
+-> It is authenticated using credentials. 
+-> Features:
+i) Security: Only authorised people can access
+ii) Control access: Controls whether authenticated people can access authorised resources
+iii) Monitor usage: To understand the user's preference and patterns
+iv) Apply rate limiting
+
+Authentication methods:
+-> Verifies a client's or user's identity before granting access—similar to checking an ID at a secure building
+-> Prevents breaches and unauthorized use of URLs, enables permission-based access control, supports auditing/usage tracking, and lets you apply rate limits or throttling
+
+Common Authentication Methods:
+-> HTTP Basic Authentication: Sends a Base64-encoded username and password in the HTTP header on every request. Easy to set up, but weak on its own because credentials aren't hashed or encrypted by default—requires HTTPS
+-> API Key Authentication: Uses a provider-issued key (in headers, query strings, or cookies) to identify callers and track usage. Acts much like a password, so leaks are hard to scope or revoke without HTTPS [
+-> Imagine a service gives you a secret VIP pass (API Key) to enter a private club. Every time you arrive, you slip the pass to the bouncer in a sealed envelope (Headers) so they know who you are and can add drinks to your tab. 
+However, because the bouncer only checks the pass and not your face, sending it in a clear plastic bag (without HTTPS) lets a thief copy it and run up your bill—and since that pass opens every room (hard to scope), 
+canceling it (revoking) locks out your own friends until you hand out a new one.
+-> JWT (JSON Web Token): A compact, signed token carrying user identity so the server doesn't need to store session state, improving scalability in stateless systems.
+-> OAuth / OAuth 2.0: Enables third-party sign-in (such as Google or Facebook) without exposing user credentials to the API. OAuth 2.0 uses expiring, revocable access tokens for finer control and broader integrations
+
+Real life eg:
+-> HTTP Basic Auth (Router admin panel): Browser pops a login box and sends Base64-encoded user:pass in the header on every request; server checks it (needs HTTPS).
+-> API Key (Weather API): App sends a provider-issued key in a header or query param; server validates it to meter usage, enforce quotas, and bill.
+-> JWT (E-commerce login): Server issues a signed token after login; app sends Bearer <token> on requests, and the server verifies the signature statelessly without a session lookup.
+-> OAuth 2.0 (Sign in with Google): You approve scopes on Google's consent screen; the app exchanges the code for a scoped access token to call Google APIs without seeing your password.
